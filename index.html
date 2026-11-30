@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#191b18" />
+    <meta
+      name="description"
+      content="Demonstração local de conferência de NFS-e canceladas."
+    />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; base-uri 'none'; form-action 'none'" />
+    <title>Radar de Canceladas — Conferência de NFS-e</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="motor.js" defer></script>
+    <script src="amostra.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="radar-icon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="5" />
+          <path d="M12 3v9l6 6" />
+          <circle cx="8.6" cy="8" r="1" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="grid-icon" viewBox="0 0 24 24">
+          <rect x="4" y="4" width="6" height="6" rx="1" />
+          <rect x="14" y="4" width="6" height="6" rx="1" />
+          <rect x="4" y="14" width="6" height="6" rx="1" />
+          <rect x="14" y="14" width="6" height="6" rx="1" />
+        </symbol>
+        <symbol id="sheet-icon" viewBox="0 0 24 24">
+          <path d="M14 3H5v18h14V8zM14 3v5h5M8 12h8M8 16h8M12 12v7" />
+        </symbol>
+        <symbol id="check-icon" viewBox="0 0 24 24">
+          <path d="m6 12 4 4 8-8" />
+        </symbol>
+        <symbol id="arrow-icon" viewBox="0 0 24 24">
+          <path d="M5 12h14m-5-5 5 5-5 5" />
+        </symbol>
+        <symbol id="search-icon" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m16 16 4 4" />
+        </symbol>
+        <symbol id="upload-icon" viewBox="0 0 24 24">
+          <path d="M12 16V4m-4 4 4-4 4 4M4 15v5h16v-5" />
+        </symbol>
+        <symbol id="shield-icon" viewBox="0 0 24 24">
+          <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z" />
+          <path d="m8 12 3 3 5-6" />
+        </symbol>
+        <symbol id="chevron-icon" viewBox="0 0 24 24">
+          <path d="m9 5 7 7-7 7" />
+        </symbol>
+        <symbol id="alert-icon" viewBox="0 0 24 24">
+          <path d="m12 3 10 18H2zM12 9v5" />
+          <circle cx="12" cy="17.5" r=".7" fill="currentColor" stroke="none" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <aside class="rail" aria-label="Navegação da interface">
+      <div class="rail-brand">
+        <svg><use href="#radar-icon" /></svg>
+      </div>
+      <div class="rail-line"></div>
+      <span
+        class="rail-item active"
+        aria-label="Conferência atual"
+        title="Conferência atual"
+        ><svg><use href="#grid-icon" /></svg
+      ></span>
+      <button
+        class="rail-item"
+        id="sources-shortcut"
+        aria-label="Ver planilhas de origem"
+        title="Planilhas de origem"
+      >
+        <svg><use href="#sheet-icon" /></svg>
+      </button>
+      <div class="rail-bottom">
+        <svg><use href="#shield-icon" /></svg><span>LOCAL</span>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="brand">
+          Radar <span>de Canceladas</span><span class="brand-divider"></span
+          ><small>CONFERÊNCIA DE NFS-e</small>
+        </div>
+        <div class="topbar-right">
+          <span class="demo-label"
+            ><span class="tiny-square"></span><span id="mode-label">DEMO DE PORTFÓLIO</span></span
+          ><span class="period">MODO LOCAL</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow">
+              <span class="signal-dot"></span>CRUZAMENTO DE PLANILHAS
+              <span class="slash">/</span> VISÃO GERAL
+            </div>
+            <h1>Conferência de canceladas<span class="title-dot">.</span></h1>
+            <p>
+              NFS-e canceladas na prefeitura, conferidas nos dois sistemas
+              internos.
+            </p>
+          </div>
+          <button class="button button-primary" id="crosscheck">
+            <svg><use href="#radar-icon" /></svg>Carregar dados de exemplo<svg
+              class="button-arrow"
+            >
+              <use href="#arrow-icon" />
+            </svg>
+          </button>
+        </section>
+
+        <section class="sources" aria-label="Planilhas usadas no cruzamento">
+          <div class="sources-label">
+            <svg><use href="#sheet-icon" /></svg
+            ><span>BASES DO<br />CRUZAMENTO</span>
+          </div>
+          <button class="source" data-source="city">
+            <div class="source-icon">
+              <svg><use href="#sheet-icon" /></svg>
+            </div>
+            <div>
+              <span class="source-name">Prefeitura</span
+              ><span class="source-file">Selecionar CSV</span>
+            </div>
+            <span class="source-count"><span>—</span> <small>notas</small></span
+            ><span class="source-check" aria-hidden="true" hidden
+              ><svg><use href="#check-icon" /></svg
+            ></span>
+          </button>
+          <button class="source" data-source="a">
+            <div class="source-icon">
+              <svg><use href="#sheet-icon" /></svg>
+            </div>
+            <div>
+              <span class="source-name">Sistema interno A</span
+              ><span class="source-file">Selecionar CSV</span>
+            </div>
+            <span class="source-count"><span>—</span> <small>registros</small></span
+            ><span class="source-check" aria-hidden="true" hidden
+              ><svg><use href="#check-icon" /></svg
+            ></span>
+          </button>
+          <button class="source" data-source="b">
+            <div class="source-icon">
+              <svg><use href="#sheet-icon" /></svg>
+            </div>
+            <div>
+              <span class="source-name">Sistema interno B</span
+              ><span class="source-file">Selecionar CSV</span>
+            </div>
+            <span class="source-count"><span>—</span> <small>registros</small></span
+            ><span class="source-check" aria-hidden="true" hidden
+              ><svg><use href="#check-icon" /></svg
+            ></span>
+          </button>
+        </section>
+
+        <div class="results-heading">
+          <span
+            ><span class="signal-dot"></span
+            ><strong id="run-status" role="status">AGUARDANDO BASES</strong
+            ><span id="run-meta" class="muted">Carregue o exemplo ou selecione três CSVs</span></span
+          ><span class="mono muted"
+            >CANCELAMENTOS
+            <span id="period-range" class="light">—</span></span
+          >
+        </div>
+
+        <section id="setup" class="panel setup">
+          <svg aria-hidden="true"><use href="#radar-icon" /></svg>
+          <h2>Três bases, uma fila de conferência</h2>
+          <p>Carregue o exemplo para encontrar notas que a prefeitura cancelou, mas que ainda aparecem nas bases internas.</p>
+        </section>
+
+        <div class="results-grid" hidden>
+          <section class="radar-panel panel" aria-labelledby="radar-title">
+            <header class="panel-heading">
+              <h2 id="radar-title">Radar de consistência</h2>
+              <span class="mono panel-index">01 / RESUMO</span>
+            </header>
+            <div
+              class="radar-visual"
+              role="img"
+              aria-label="Resumo do cruzamento"
+            >
+              <div class="radar-grid"></div>
+              <svg class="radar-ring" viewBox="0 0 320 320" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#8bb9a4" stop-opacity=".12" />
+                    <stop offset="1" stop-color="#8bb9a4" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <circle cx="160" cy="160" r="142" class="guide outer" />
+                <circle cx="160" cy="160" r="110" class="guide" />
+                <circle cx="160" cy="160" r="63" class="guide" />
+                <path d="M160 13v294M13 160h294" class="crosshair" />
+                <path
+                  d="M160 160V18A142 142 0 0 1 284 91Z"
+                  fill="url(#sweep)"
+                />
+                <circle cx="160" cy="160" r="110" class="ring-track" />
+                <circle
+                  cx="160"
+                  cy="160"
+                  r="110"
+                  class="ring-clear"
+                  pathLength="100"
+                  transform="rotate(-90 160 160)"
+                />
+                <circle
+                  cx="160"
+                  cy="160"
+                  r="110"
+                  class="ring-alert"
+                  pathLength="100"
+                  transform="rotate(-90 160 160)"
+                />
+                <circle cx="287" cy="160" r="3" fill="#8bb9a4" />
+                <path
+                  d="M160 14v9M160 297v9M14 160h9M297 160h9"
+                  stroke="#69756c"
+                />
+                <text id="radar-total" x="160" y="7" text-anchor="middle"></text>
+                <text x="160" y="319" text-anchor="middle">NFS-e</text>
+              </svg>
+              <div class="radar-center">
+                <span class="radar-number"></span><strong>COM SINAL ATIVO</strong
+                ><span id="radar-base"></span>
+              </div>
+              <span class="radar-coordinate coordinate-left">PREF.</span
+              ><span class="radar-coordinate coordinate-right">INT.</span>
+            </div>
+            <div class="radar-legend">
+              <span
+                ><i class="legend-square amber"></i>Com divergência<strong id="radar-alert"></strong></span
+              ><span
+                ><i class="legend-square mint"></i>Não localizadas<strong id="radar-clear"></strong></span
+              >
+            </div>
+            <div class="breakdown">
+              <span class="eyebrow">ONDE CONTINUAM ATIVAS</span>
+              <div data-group="both">
+                <span>Nos dois sistemas</span
+                ><span class="bar"><i></i></span><b></b>
+              </div>
+              <div data-group="a">
+                <span>Somente no sistema A</span
+                ><span class="bar"><i></i></span><b></b>
+              </div>
+              <div data-group="b">
+                <span>Somente no sistema B</span
+                ><span class="bar"><i></i></span><b></b>
+              </div>
+            </div>
+            <div class="radar-note">
+              <svg><use href="#alert-icon" /></svg>
+              <p>
+                Não localizar um registro nas bases não comprova baixa.
+              </p>
+            </div>
+          </section>
+
+          <section class="table-panel panel" aria-labelledby="table-title">
+            <header class="table-heading">
+              <div>
+                <div class="eyebrow amber-text">ATENÇÃO NA OPERAÇÃO</div>
+                <h2 id="table-title">
+                  Fila de conferência <span class="count-badge"></span>
+                </h2>
+              </div>
+              <span class="outline-badge"
+                ><span class="tiny-square"></span>CONFERÊNCIA</span
+              >
+            </header>
+            <div class="table-controls">
+              <div
+                class="filter-tabs"
+                role="group"
+                aria-label="Filtrar divergências"
+              >
+                <button
+                  class="filter active"
+                  data-filter="all"
+                  aria-pressed="true"
+                >
+                  Divergências <span></span></button
+                ><button class="filter" data-filter="both" aria-pressed="false">
+                  Nos dois <span></span></button
+                ><button
+                  class="filter"
+                  data-filter="single"
+                  aria-pressed="false"
+                >
+                  Em um <span></span>
+                </button><button class="filter" data-filter="none" aria-pressed="false">
+                  Não localizadas <span></span>
+                </button>
+              </div>
+              <label class="search"
+                ><svg><use href="#search-icon" /></svg
+                ><input
+                  id="search"
+                  placeholder="Buscar NFS-e"
+                  aria-label="Buscar pelo número da NFS-e"
+              /></label>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">NFS-e</th>
+                    <th scope="col">Cancelamento</th>
+                    <th scope="col">Prefeitura</th>
+                    <th scope="col">Sistema A</th>
+                    <th scope="col">Sistema B</th>
+                    <th scope="col">
+                      <span class="sr-only">Ver comparação</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="invoice-rows"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="result-count" aria-live="polite"></span>
+              <div>
+                <button id="prev-page" aria-label="Página anterior" disabled>
+                  <svg class="rotate"><use href="#chevron-icon" /></svg></button
+                ><span id="page-number"></span
+                ><button id="next-page" aria-label="Próxima página">
+                  <svg><use href="#chevron-icon" /></svg>
+                </button>
+              </div>
+            </div>
+            <section class="invoice-detail" aria-labelledby="detail-title">
+              <div class="detail-label">
+                <span class="eyebrow">COMPARAÇÃO SELECIONADA</span>
+                <h3 id="detail-title"></h3>
+                <p id="detail-date"></p>
+                <p id="detail-value"></p>
+              </div>
+              <div class="comparison">
+                <div class="comparison-item city">
+                  <span>Prefeitura</span
+                  ><strong><span class="status-mark">×</span>Cancelada</strong>
+                </div>
+                <span class="compare-connector" aria-hidden="true">→</span>
+                <div class="comparison-item internal">
+                  <span>Sistema interno A</span
+                  ><strong id="detail-a"></strong>
+                </div>
+                <span class="compare-connector">/</span>
+                <div class="comparison-item internal">
+                  <span>Sistema interno B</span
+                  ><strong id="detail-b"></strong>
+                </div>
+              </div>
+              <div class="detail-footnote">
+                <span class="tiny-square"></span><span id="detail-note"></span>
+              </div>
+            </section>
+          </section>
+        </div>
+        <footer class="page-footer">
+          <span
+            ><svg><use href="#shield-icon" /></svg>Processamento local no
+            navegador<span class="footer-divider">/</span>Sem conexão com os
+            sistemas</span
+          ><span
+            >DEMO DE PORTFÓLIO <span class="footer-divider">·</span> NFS-e</span
+          >
+        </footer>
+      </main>
+    </div>
+    <dialog id="source-dialog" aria-labelledby="dialog-title">
+      <button id="close-dialog" class="dialog-close" aria-label="Fechar">×</button>
+      <div class="eyebrow">IMPORTAÇÃO LOCAL</div>
+      <h2 id="dialog-title">Planilhas de origem</h2>
+      <p>Use os três CSVs em UTF-8, separados por ponto e vírgula. Nenhum arquivo é enviado pela internet.</p>
+      <label class="file-field">Prefeitura <code>numero;valor;cancelamento</code>
+        <input id="file-city" type="file" accept=".csv,text/csv" />
+      </label>
+      <label class="file-field">Sistema interno A <code>numero;valor</code>
+        <input id="file-a" type="file" accept=".csv,text/csv" />
+      </label>
+      <label class="file-field">Sistema interno B <code>numero;valor;situacao</code>
+        <input id="file-b" type="file" accept=".csv,text/csv" />
+      </label>
+      <p class="dialog-note">Valor em formato brasileiro; data de cancelamento em AAAA-MM-DD. Limite: 5 MB por arquivo.</p>
+      <p id="import-error" role="alert"></p>
+      <button id="run-import" class="button button-primary">
+        Cruzar planilhas<svg><use href="#check-icon" /></svg>
+      </button>
+    </dialog>
+  </body>
+</html>
